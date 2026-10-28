@@ -1,24 +1,35 @@
-from pathlib import Path  # جيب أداة Path الجاهزة للتعامل مع الملفات والفولدرات
+from pathlib import Path
 
-RUNBOOK_DIR = Path("runbooks")  # إعداد ثابت: الفولدر اللي فيهو الـ runbooks
+RUNBOOK_DIR = Path("runbooks")
 
 
-def load_runbooks(folder: Path) -> dict[str, str]:  # ماكينة: بتاخد فولدر، بترجّع قاموس
+def load_runbooks(folder: Path) -> dict[str, str]:
     """Read every .md file in the folder. Returns {file name: text}."""
-    runbooks = {}  # قاموس فاضي
-    for path in sorted(folder.glob("*.md")):  # لف على كل ملف .md بالترتيب الأبجدي
-        runbooks[path.name] = path.read_text(encoding="utf-8")  # احفظ: اسم الملف ← نصو
-    return runbooks  # سلّم القاموس المليان للي نادى الدالة
+    runbooks = {}
+    for path in sorted(folder.glob("*.md")):
+        runbooks[path.name] = path.read_text(encoding="utf-8")
+    return runbooks
 
 
-def main() -> None:  # المدير: الخطوات الرئيسية بالترتيب
-    runbooks = load_runbooks(RUNBOOK_DIR)  # 1. جيب الملفات واستلم القاموس
-    print(f"Found {len(runbooks)} runbooks")  # 2. اطبع عددهم
-    for name, text in runbooks.items():  # 3. لف على كل (اسم، نص)
-        words = len(text.split())  # عدّ الكلمات
-        title = text.splitlines()[0] if text else "(empty)"  # أول سطر، أو (empty) لو فاضي
-        print(f"- {name}: {words} words | {title}")  # اطبع سطر للملف
+def find(runbooks: dict[str, str], word: str) -> None:
+    """Print the files that contain the word, ignoring upper and lower case."""
+    print(f"Searching for '{word}':")
+    for name, text in runbooks.items():
+        if word.lower() in text.lower():
+            print(f"  - {name}")
 
 
-if __name__ == "__main__":  # لو الملف اتشغّل مباشرة (ما اتستورد)
-    main()  # شغّل المدير
+def main() -> None:
+    runbooks = load_runbooks(RUNBOOK_DIR)
+    print(f"Found {len(runbooks)} runbooks")
+    for name, text in runbooks.items():
+        words = len(text.split())
+        title = text.splitlines()[0] if text else "(empty)"
+        print(f"- {name}: {words} words | {title}")
+
+    find(runbooks, "VPN")
+    find(runbooks, "can't connect")
+
+
+if __name__ == "__main__":
+    main()
