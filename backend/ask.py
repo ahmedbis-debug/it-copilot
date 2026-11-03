@@ -7,7 +7,7 @@ question = " ".join(sys.argv[1:]) or "In one sentence, what does a VPN do?"
 response = client.chat.completions.create(
     model=CHAT_MODEL,
     messages=[
-               {"role": "system", "content": "You are a friendly IT support assistant. Answer in simple Arabic."},
+        {"role": "system", "content": "You are a friendly IT support assistant. Answer in 3 sentences or fewer."},
         {"role": "user", "content": question},
     ],
 )
