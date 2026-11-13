@@ -2,3 +2,5 @@ openai
 python-dotenv
 chromadb
 pypdf
+fastapi[standard]
+pytest
