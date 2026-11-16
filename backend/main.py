@@ -5,6 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 import store
+import tickets
+from agent import run_agent
 from rag import answer
 
 app = FastAPI(title="IT Support Copilot")
@@ -49,3 +51,20 @@ def delete_document(name: str):
 @app.post("/chat")
 def chat(body: Question):
     return answer(body.question)
+
+
+@app.post("/agent")
+def agent_chat(body: Question):
+    return {"answer": run_agent(body.question), "sources": []}
+
+
+@app.get("/tickets")
+def get_tickets():
+    return {"tickets": tickets.list_tickets()}
+
+
+@app.delete("/tickets/{ticket_id}")
+def remove_ticket(ticket_id: str):
+    if not tickets.delete_ticket(ticket_id):
+        raise HTTPException(status_code=404, detail="No ticket with that id")
+    return {"deleted": ticket_id}

@@ -20,7 +20,7 @@ export default function ChatBox() {
     setQuestion("");
     setLoading(true);
     try {
-      const response = await fetch(`${API_URL}/chat`, {
+      const response = await fetch(`${API_URL}/agent`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: asked }),
@@ -51,7 +51,7 @@ export default function ChatBox() {
           placeholder="Describe the problem..."
           className="flex-1 rounded border p-2"
         />
-                <button type="submit" disabled={loading} className="rounded bg-blue-600 px-4 py-2 text-white">
+        <button type="submit" disabled={loading} className="rounded bg-blue-600 px-4 py-2 text-white">
           Send
         </button>
         <button type="button" onClick={() => setMessages([])} className="rounded border px-4 py-2">
