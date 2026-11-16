@@ -1,0 +1,15 @@
+[
+  {"question": "VPN error 809 when I work from home", "source": "vpn-troubleshooting.md", "must_include": ["UDP 500"]},
+  {"question": "The VPN says my password is wrong, error 691", "source": "vpn-troubleshooting.md", "must_include": ["15 minutes"]},
+  {"question": "What is the minimum password length?", "source": "password-reset.md", "must_include": ["12"]},
+  {"question": "My account is locked after too many wrong passwords", "source": "password-reset.md", "must_include": ["15 minutes"]},
+  {"question": "Where can I reset my password myself?", "source": "password-reset.md", "must_include": ["aka.ms/sspr"]},
+  {"question": "The MFA notification never arrives on my phone", "source": "password-reset.md", "must_include": ["authenticator"]},
+  {"question": "Outlook shows Working Offline", "source": "outlook-not-syncing.md", "must_include": ["work offline"]},
+  {"question": "My mailbox is full", "source": "outlook-not-syncing.md", "must_include": ["deleted items"]},
+  {"question": "Outlook is stuck on Updating this folder", "source": "outlook-not-syncing.md", "must_include": ["profile"]},
+  {"question": "How do I fix a paper jam in the printer?", "source": "printer-paper-jam.md", "must_include": ["30 seconds"]},
+  {"question": "How do I install Adobe Photoshop?", "source": null, "must_include": ["find this in the runbooks"]},
+  {"question": "كيف أعيد تعيين كلمة المرور؟", "source": "password-reset.md", "must_include": ["aka.ms/sspr"]},
+  {"question": "الـ VPN بيطلع error 809 من البيت", "source": "vpn-troubleshooting.md", "must_include": ["UDP 500"]}
+]
