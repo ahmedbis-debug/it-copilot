@@ -5,3 +5,4 @@ pypdf
 fastapi[standard]
 pytest
 azure-search-documents
+azure-ai-documentintelligence

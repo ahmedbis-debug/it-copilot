@@ -7,6 +7,7 @@ from pydantic import BaseModel
 import store
 import tickets
 from agent import run_agent
+from ocr import extract_text
 from rag import answer
 
 app = FastAPI(title="IT Support Copilot")
@@ -34,10 +35,15 @@ def list_documents():
 
 @app.post("/documents")
 async def upload_document(file: UploadFile):
-    if not file.filename.lower().endswith((".md", ".txt")):
-        raise HTTPException(status_code=400, detail="Only .md and .txt files for now")
-    text = (await file.read()).decode("utf-8")
-    return {"name": file.filename, "chunks": store.add_document(file.filename, text)}
+    data = await file.read()
+    name = file.filename
+    if name.lower().endswith((".md", ".txt")):
+        text = data.decode("utf-8")
+    elif name.lower().endswith((".pdf", ".png", ".jpg", ".jpeg")):
+        text = extract_text(data)  # OCR in Azure Document Intelligence
+    else:
+        raise HTTPException(status_code=400, detail="Use .md, .txt, .pdf, .png or .jpg")
+    return {"name": name, "chunks": store.add_document(name, text)}
 
 
 @app.delete("/documents/{name}")
