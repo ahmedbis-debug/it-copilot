@@ -1,19 +1,14 @@
-import json
+import os
 import uuid
 from datetime import datetime, timezone
-from pathlib import Path
 
-TICKETS_FILE = Path("tickets.json")
+from azure.cosmos import CosmosClient
+from azure.cosmos.exceptions import CosmosResourceNotFoundError
+from dotenv import load_dotenv
 
-
-def _load() -> list[dict]:
-    if not TICKETS_FILE.exists():
-        return []
-    return json.loads(TICKETS_FILE.read_text(encoding="utf-8"))
-
-
-def _save(tickets: list[dict]) -> None:
-    TICKETS_FILE.write_text(json.dumps(tickets, indent=2), encoding="utf-8")
+load_dotenv()
+cosmos = CosmosClient(os.environ["COSMOS_ENDPOINT"], credential=os.environ["COSMOS_KEY"])
+container = cosmos.get_database_client("copilot").get_container_client("tickets")
 
 
 def create_ticket(summary: str, category: str, priority: str) -> dict:
@@ -24,16 +19,18 @@ def create_ticket(summary: str, category: str, priority: str) -> dict:
         "priority": priority,
         "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
-    _save(_load() + [ticket])
+    container.upsert_item(ticket)
     return ticket
 
 
 def list_tickets() -> list[dict]:
-    return _load()
+    query = "SELECT c.id, c.summary, c.category, c.priority, c.created FROM c ORDER BY c.created DESC"
+    return list(container.query_items(query=query, enable_cross_partition_query=True))
 
 
 def delete_ticket(ticket_id: str) -> bool:
-    tickets = _load()
-    kept = [t for t in tickets if t["id"] != ticket_id]
-    _save(kept)
-    return len(kept) < len(tickets)
+    try:
+        container.delete_item(item=ticket_id, partition_key=ticket_id)
+        return True
+    except CosmosResourceNotFoundError:
+        return False
