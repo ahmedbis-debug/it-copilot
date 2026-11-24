@@ -1,9 +1,8 @@
+azure-functions
+fastapi[standard]
 openai
 python-dotenv
-chromadb
 pypdf
-fastapi[standard]
-pytest
 azure-search-documents
 azure-ai-documentintelligence
 azure-cosmos

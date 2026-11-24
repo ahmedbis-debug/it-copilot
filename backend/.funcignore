@@ -1,0 +1,9 @@
+.venv
+.env
+chroma_db
+store_chroma.py
+tickets_file.py
+tickets.json
+test_main.py
+runbooks
+__pycache__
